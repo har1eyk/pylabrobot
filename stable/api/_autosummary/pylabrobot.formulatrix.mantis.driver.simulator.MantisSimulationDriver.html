@@ -591,9 +591,10 @@
 <p>A Mantis driver with no device behind it.</p>
 <p>Nothing reaches a wire. The configuration comes from <code class="docutils literal notranslate"><span class="pre">declared_configuration_json</span></code>, and the
 reads answer from it; a board it leaves <code class="docutils literal notranslate"><span class="pre">None</span></code> does not answer. The plate clamp’s state changes
-at once, every RFID slot reads empty, and the LED bar takes every command and holds nothing. The
-motors read idle at 0, as after power-on. The device name and the motor reads the configuration
-does not hold are not simulated.</p>
+at once, every RFID slot reads empty, the LED bar takes every command and holds nothing, and the
+drop sensor sees a drop at every read. The motors read idle at 0, as after power-on, and every
+awaited event comes at once. The device name and the motor reads the configuration does not hold
+are not simulated.</p>
 <p>The sequencer holds <code class="docutils literal notranslate"><span class="pre">SEQUENCER_QUEUE_SIZE</span></code> items, stopped and empty after setup; started, it
 plays each item at once. Stop and abort keep what is queued, as on a v4; only a clear drops it.
 The arm (<code class="docutils literal notranslate"><span class="pre">MantisSimulationArm</span></code>) moves at once; its motors read where it stands.</p>
@@ -628,7 +629,7 @@ The arm (<code class="docutils literal notranslate"><span class="pre">MantisSimu
 <td><p>The declared firmware version of a board.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_following_error_configuration.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_following_error_configuration" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_following_error_configuration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_following_error_configuration</span></code></a>(*, motor)</p></td>
-<td><p>Raise: the following-error check is not part of the configuration.</p></td>
+<td><p>The simulated arm's following-error check for the motor, as last set or at power-on.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_configuration.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_configuration" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_configuration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_motor_configuration</span></code></a>(*, motor)</p></td>
 <td><p>Raise: a motor's configuration is not part of the device configuration.</p></td>
@@ -637,13 +638,13 @@ The arm (<code class="docutils literal notranslate"><span class="pre">MantisSimu
 <td><p>Raise: the currents are not part of the configuration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_limits.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_limits" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_limits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_motor_limits</span></code></a>(*, motor)</p></td>
-<td><p>A motor's declared (lower, upper) limit.</p></td>
+<td><p>A motor's (lower, upper) limit as its generation's recording holds it.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_position.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_position" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_position"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_motor_position</span></code></a>(*, motor)</p></td>
 <td><p>Where the simulated arm's controller holds the motor; 0 without one, as after power-on.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_status.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_status" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_motor_status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_motor_status</span></code></a>(*, motor)</p></td>
-<td><p>Idle, no fault; Z homed once the simulated arm homed it.</p></td>
+<td><p>The simulated arm's status word for the motor; 0, idle, without one.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_name.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_name" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.request_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_name</span></code></a>()</p></td>
 <td><p>Raise: the name is not part of the configuration.</p></td>
@@ -652,10 +653,10 @@ The arm (<code class="docutils literal notranslate"><span class="pre">MantisSimu
 <td><p>Write what this device reported to a file, to be declared later (<code class="docutils literal notranslate"><span class="pre">declared_configuration_json</span></code>), with the unit's blocks; none taken from a recording.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.setup.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.setup" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.setup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup</span></code></a>(*[, skip_arm])</p></td>
-<td><p>Open the link if it is not open, read the device's configuration and check it, then bring the arm and Z up (<code class="docutils literal notranslate"><span class="pre">Arm.initialize</span></code> or <code class="docutils literal notranslate"><span class="pre">V3Arm.initialize</span></code>).</p></td>
+<td><p>Open the link if it is not open, read the device's configuration and check it, bring the arm and Z up (<code class="docutils literal notranslate"><span class="pre">Arm.initialize</span></code>), tare the pressure sensors, then enable a v4's drop sensor.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a>()</p></td>
-<td><p>Fail the command in flight and every event waiter; abort the sequencer, stop the motors and park a v4 arm brought up; release the plate clamp, turn the LED bar off, stop reading the link and close it.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop.html#pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop" title="pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationDriver.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a>([accept_chip_left_on_head])</p></td>
+<td><p>Fail the command in flight and every event waiter; abort the sequencer, stop the motors and park a v4 arm brought up; release the plate clamp and the pressure, turn the LED bar off, stop reading the link and close it.</p></td>
 </tr>
 </tbody>
 </table>

@@ -10,6 +10,14 @@ pylabrobot.formulatrix.mantis.driver.features.pump.Pump
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~Pump.default_dispense_height_above_well
+      ~Pump.is_primed
+   
    
 
    
@@ -20,7 +28,10 @@ pylabrobot.formulatrix.mantis.driver.features.pump.Pump
       :toctree: .
    
       ~Pump.__init__
+      ~Pump.dispense
       ~Pump.measure_pressure
+      ~Pump.prime_chip
+      ~Pump.recover_reagent
       ~Pump.request_controller_enabled
       ~Pump.request_controller_status
       ~Pump.request_feedback_sensor_parameters
