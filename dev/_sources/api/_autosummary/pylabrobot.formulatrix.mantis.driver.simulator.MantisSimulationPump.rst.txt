@@ -10,6 +10,14 @@ pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationPump
 
    
    
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree: .
+   
+      ~MantisSimulationPump.default_dispense_height_above_well
+      ~MantisSimulationPump.is_primed
+   
    
 
    
@@ -20,7 +28,10 @@ pylabrobot.formulatrix.mantis.driver.simulator.MantisSimulationPump
       :toctree: .
    
       ~MantisSimulationPump.__init__
+      ~MantisSimulationPump.dispense
       ~MantisSimulationPump.measure_pressure
+      ~MantisSimulationPump.prime_chip
+      ~MantisSimulationPump.recover_reagent
       ~MantisSimulationPump.request_controller_enabled
       ~MantisSimulationPump.request_controller_status
       ~MantisSimulationPump.request_feedback_sensor_parameters

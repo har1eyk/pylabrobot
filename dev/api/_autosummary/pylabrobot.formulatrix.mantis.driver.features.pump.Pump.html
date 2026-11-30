@@ -63,8 +63,8 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__.html" />
-    <link rel="prev" title="pylabrobot.formulatrix.mantis.driver.features.pneumatic_plate_clamp.PneumaticPlateClamp.unlock" href="pylabrobot.formulatrix.mantis.driver.features.pneumatic_plate_clamp.PneumaticPlateClamp.unlock.html" />
+    <link rel="next" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well.html" />
+    <link rel="prev" title="pylabrobot.formulatrix.mantis.driver.features.plate_clamp.PlateClamp.unlock" href="pylabrobot.formulatrix.mantis.driver.features.plate_clamp.PlateClamp.unlock.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -589,25 +589,46 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pylabrobot.formulatrix.mantis.driver.features.pump.</span></span><span class="sig-name descname"><span class="pre">Pump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">driver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.master.MantisDriver.html#pylabrobot.formulatrix.mantis.driver.master.MantisDriver" title="pylabrobot.formulatrix.mantis.driver.master.MantisDriver"><span class="pre">MantisDriver</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pylabrobot.formulatrix.mantis.driver.features.pump.Pump" title="Link to this definition">#</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>The pump and the pressure controllers, built when the pressure board answers.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_dispense_height_above_well</span></code></a></p></td>
+<td><p>The nozzle's height above the wellplate's highest point when a dispense names none, mm.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.is_primed.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.is_primed" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.is_primed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_primed</span></code></a></p></td>
+<td><p>Whether the chip on the head was primed since it was picked up.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 <p class="rubric">Methods</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__init__</span></code></a>(*, driver)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measure_pressure</span></code></a>(*, controller)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.dispense.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.dispense" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.dispense"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dispense</span></code></a>(resource, volume[, offset, chip, ...])</p></td>
+<td><p>Dispense into wells from the chip in slot <code class="docutils literal notranslate"><span class="pre">chip</span></code>, priming it first if it is not primed (<code class="docutils literal notranslate"><span class="pre">prime_chip</span></code>, which picks it up), as captured: the clamp locked, the pump started, the dispense pressures set; at the waste the pre-dispense, large drops first, and back to (15, 30) at the safe height; from idle down onto the first well, then well to well in one move each, each well's small then large drops; the safe state; the arms back to (15, 30) at the last well's height, then Z up there to the safe height, twice; the clamp and the pressure released.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.measure_pressure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">measure_pressure</span></code></a>(*, controller)</p></td>
 <td><p>The pressure a controller's feedback sensor reads: psi, inHg on the vacuum.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_controller_enabled</span></code></a>(*, controller)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.prime_chip.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.prime_chip" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.prime_chip"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prime_chip</span></code></a>(chip_number, *[, volume, ...])</p></td>
+<td><p>Pick up the chip in slot <code class="docutils literal notranslate"><span class="pre">chip_number</span></code> and prime it at the waste, as captured: the pump started, the prime pressures set, the head into the waste, the drops, the safe state, the head out of the waste to (15, 30) at the safe height, the pressure released.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.recover_reagent.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.recover_reagent" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.recover_reagent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">recover_reagent</span></code></a>(chip_number, *[, volume, ...])</p></td>
+<td><p>Draw <code class="docutils literal notranslate"><span class="pre">volume</span></code> of the chip on the head's reagent back into its input, as captured: the pump started, the head to (15, 30) at the safe height, the recovery pressures set, the reverse pump played, the safe state, the pressure released.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_controller_enabled</span></code></a>(*, controller)</p></td>
 <td><p>Whether a controller regulates its line.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_controller_status</span></code></a>(*, controller)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_controller_status"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_controller_status</span></code></a>(*, controller)</p></td>
 <td><p>A controller's status; <code class="docutils literal notranslate"><span class="pre">PRESSURE_CONTROLLER_STATUS_DESCRIPTIONS</span></code> says what each means.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_feedback_sensor_parameters</span></code></a>(*, controller)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_feedback_sensor_parameters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_feedback_sensor_parameters</span></code></a>(*, controller)</p></td>
 <td><p>A controller's feedback sensor calibration, (scale, offset), as the pressure board holds it.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_pump_on</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on.html#pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on" title="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.request_pump_on"><code class="xref py py-obj docutils literal notranslate"><span class="pre">request_pump_on</span></code></a>()</p></td>
 <td><p>Whether the air pump runs.</p></td>
 </tr>
 </tbody>
@@ -633,20 +654,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="pylabrobot.formulatrix.mantis.driver.features.pneumatic_plate_clamp.PneumaticPlateClamp.unlock.html"
+       href="pylabrobot.formulatrix.mantis.driver.features.plate_clamp.PlateClamp.unlock.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">pylabrobot.formulatrix.mantis.driver.features.pneumatic_plate_clamp.PneumaticPlateClamp.unlock</p>
+        <p class="prev-next-title">pylabrobot.formulatrix.mantis.driver.features.plate_clamp.PlateClamp.unlock</p>
       </div>
     </a>
     <a class="right-next"
-       href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__.html"
+       href="pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">pylabrobot.formulatrix.mantis.driver.features.pump.Pump.__init__</p>
+        <p class="prev-next-title">pylabrobot.formulatrix.mantis.driver.features.pump.Pump.default_dispense_height_above_well</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
